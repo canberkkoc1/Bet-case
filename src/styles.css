@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.bulletin h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: #111827;
+  color: #fff;
+}
+
+.event-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.event-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #d1d5db;
+}
+
+.event-date {
+  text-align: right;
+  font-size: 12px;
+}
+
+.event-date span {
+  display: block;
+  color: #d1d5db;
+}
+
+.market-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.market-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.market-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.market-title span {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.market-title small {
+  color: #6b7280;
+}
+
+.odd-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  gap: 8px;
+}
+
+.odd-button {
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.odd-button span {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.odd-button strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.odd-button.selected {
+  background: #facc15;
+  border-color: #eab308;
+}
+
+.betslip-section {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+
+.betslip {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.betslip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #111827;
+  color: #fff;
+}
+
+.betslip-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.empty-betslip {
+  margin: 0;
+  padding: 16px;
+  color: #6b7280;
+}
+
+.betslip-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.betslip-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.betslip-item strong {
+  font-size: 14px;
+}
+
+.betslip-item p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.betslip-item span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.remove-button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.betslip-footer {
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.total-odd {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.clear-button {
+  width: 100%;
+  border: none;
+  background: #111827;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.state-box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    padding: 8px;
+  }
+
+  .betslip-section {
+    position: static;
+  }
+
+  .market-row {
+    grid-template-columns: 1fr;
+  }
+
+  .event-header {
+    flex-direction: column;
+  }
+
+  .event-date {
+    text-align: left;
+  }
+}
