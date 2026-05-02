@@ -15,7 +15,7 @@ const mapMarket = (market: RawBetEvent["OCG"][string]): Market => {
     name: market.N,
     mbs: market.MBS,
     sortOrder: market.SO,
-    odds: Object.keys(market.OC).map((k) => mapOdd((market.OC as any)[k])),
+    odds: Object.values(market.OC).map(mapOdd),
   };
 };
 
@@ -27,8 +27,8 @@ export const mapBetEvent = (event: RawBetEvent): BetEvent => {
     time: event.T,
     day: event.DAY,
     leagueName: event.LN,
-    markets: Object.keys(event.OCG)
-      .map((k) => mapMarket((event.OCG as any)[k]))
+    markets: Object.values(event.OCG)
+      .map(mapMarket)
       .sort((a, b) => a.sortOrder - b.sortOrder),
   };
 };
